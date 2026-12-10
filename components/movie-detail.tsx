@@ -17,6 +17,7 @@ type RelatedMovie = { slug: string; data: Movie }
 
 export function MovieDetail({ movie, related }: { movie: Movie; related: RelatedMovie[] }) {
   const watchUrl = `https://www.justwatch.com/us/search?q=${encodeURIComponent(movie.title)}`
+  const imdbSearchUrl = `https://www.imdb.com/find/?q=${encodeURIComponent(`${movie.title} ${movie.year}`)}&s=tt`
 
   return (
     <main>
@@ -33,7 +34,11 @@ export function MovieDetail({ movie, related }: { movie: Movie; related: Related
               <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-gold uppercase"><Film className="size-4" aria-hidden="true" /> The film collection</p>
               <h1 className="font-serif text-5xl leading-[1.06] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">{movie.title}</h1>
               <p className="text-base text-muted-foreground">{movie.year} <span aria-hidden="true">·</span> Directed by <span className="font-medium text-foreground">{movie.creator}</span></p>
-              <StarRating rating={movie.rating} size="lg" />
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-medium text-muted-foreground">Our rating</span>
+                <StarRating rating={movie.rating} size="lg" />
+              </div>
+              <a href={imdbSearchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Find IMDb rating <ExternalLink className="size-4" aria-hidden="true" /></a>
               <p className="max-w-xl text-lg leading-relaxed text-foreground/80">{movie.excerpt}</p>
               <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><Tv className="size-4" /> Find where to watch <ExternalLink className="size-4" /></a>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">Opens a JustWatch search for the United States. Availability changes by location; choose your country there.</p>
