@@ -159,6 +159,16 @@
   }
 }
 
+@keyframes reel-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reel-reveal { animation: reel-rise 700ms ease-out both; }
+  .reel-reveal-delay { animation: reel-rise 700ms 150ms ease-out both; }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

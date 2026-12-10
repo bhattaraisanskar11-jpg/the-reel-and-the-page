@@ -66,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${sourceSans.variable}`}
+      className={`bg-background ${playfair.variable} ${sourceSans.variable}`}
       suppressHydrationWarning
     >
       <head>
