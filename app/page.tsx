@@ -5,6 +5,7 @@ import { Newsletter } from '@/components/newsletter'
 import { SiteFooter } from '@/components/site-footer'
 import { featuredReview, recentReviews, type Review } from '@/lib/reviews'
 import { cms } from '@/lib/cms'
+import { FilmShowcase } from '@/components/film-showcase'
 
 export default async function HomePage() {
   const movies = await cms.getEntries('movies')
@@ -23,6 +24,7 @@ export default async function HomePage() {
       <SiteHeader />
       <main className="flex-1">
         <FeaturedReview review={featuredReview} />
+        <FilmShowcase movies={movieReviews} />
         <ReviewGrid reviews={[...movieReviews, ...recentReviews]} />
         <Newsletter />
       </main>

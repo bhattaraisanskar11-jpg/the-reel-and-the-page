@@ -14,6 +14,8 @@ export default defineConfig({
         rating: z.number().min(0).max(5),
         excerpt: fields.textarea(),
         coverImage: fields.image(),
+        backdropImage: fields.image().optional(),
+        cast: z.array(z.object({ actor: z.string(), character: z.string() })).optional(),
         publishedAt: fields.date(),
         status: z.enum(['draft', 'published']),
       }),

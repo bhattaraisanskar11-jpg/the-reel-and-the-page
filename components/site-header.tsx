@@ -7,17 +7,16 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#' },
-  { label: 'Books', href: '#books' },
-  { label: 'Movies', href: '#movies' },
-  { label: 'Top Rated', href: '#top-rated' },
-  { label: 'About', href: '#about' },
+  { label: 'Home', href: '/' },
+  { label: 'Books & Reviews', href: '/#recent' },
+  { label: 'Movies', href: '/#movies' },
+  { label: 'About', href: '/#about' },
 ]
 
 function Wordmark({ className }: { className?: string }) {
   return (
     <a
-      href="#"
+      href="/"
       className={cn(
         'font-serif text-lg leading-none font-semibold tracking-tight sm:text-xl',
         className,

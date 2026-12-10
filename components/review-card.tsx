@@ -7,7 +7,7 @@ export function ReviewCard({ review }: { review: Review }) {
   return (
     <article id={`review-${review.id}`} className="group h-full">
       <a
-        href={`#review-${review.id}`}
+        href={review.id.startsWith('movie-') ? `/movies/${review.id.slice(6)}` : `#review-${review.id}`}
         className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         <div className="relative aspect-[2/3] overflow-hidden bg-muted">
